@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Stacked under-sheet tilted opposite on the wall -->
+  <path d="M16 14 L53 18 L51 54 L14 50 Z" fill="#FFFDF7" stroke="#181714" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Ripped Canary pocket-pad sheet -->
+  <g transform="rotate(-5 32 32)">
+    <!-- Main torn sheet silhouette with uneven spiral-notebook tears and bottom-left nick -->
+    <path d="M10 15
+             L13 10 L17 15 L20 11 L24 16 L28 10 L32 15 L37 10 L41 15 L45 11 L49 14
+             L50 28 L47 31 L50 34 L50 40 L40 51 L13 52 L11 41 L14 38 L10 35 Z"
+          fill="#FFE14D" stroke="#181714" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Crumpled dog-ear fold -->
+    <path d="M40 51 L40 40 L50 40 Z" fill="#E3BE1E" stroke="#181714" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Faint pocket-pad ruled lines -->
+    <line x1="16" y1="24" x2="43" y2="24" stroke="#D1AF1B" stroke-width="1.5"/>
+    <line x1="16" y1="33" x2="43" y2="33" stroke="#D1AF1B" stroke-width="1.5"/>
+    <line x1="16" y1="42" x2="36" y2="42" stroke="#D1AF1B" stroke-width="1.5"/>
+    <!-- Bold ink scribble lines + vermilion tear-down mark -->
+    <path d="M17 22 L38 22" stroke="#181714" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M17 31 L34 31" stroke="#181714" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M17 40 L31 40" stroke="#C42B16" stroke-width="3.4" stroke-linecap="round"/>
+    <!-- Masking tape holding it onto the wall -->
+    <rect x="23" y="5" width="16" height="7" rx="1" fill="#FFFDF7" stroke="#181714" stroke-width="2.2"/>
+  </g>
+</svg>
