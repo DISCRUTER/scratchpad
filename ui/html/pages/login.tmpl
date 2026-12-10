@@ -1,27 +1,55 @@
 {{define "title"}}Login{{end}}
 
 {{define "main"}}
-<form action='/user/login' method='POST' novalidate>
-    <input type='hidden' name='csrf_token' value='{{.CSRFToken}}'>
-    {{range .Form.NonFieldErrors}}
-        <div class='error'>{{.}}</div>
-    {{end}}
-    <div>
-        <label>Email:</label>
-        {{with .Form.FieldErrors.email}}
-            <label class='error'>{{.}}</label>
+<section class='form-sheet form-sheet--narrow'>
+    <svg class='note-sheet__tear' viewBox='0 0 640 24' preserveAspectRatio='none' aria-hidden='true'>
+        <path class='note-tear__fill' d='M1,24 L1,7 L10,5 L18,7 L21,13 C18,19 29,19 26,13 L29,6 L39,5 L48,7 L51,13 C48,19 59,19 56,13 L59,7 L69,5 L78,7 L81,13 C78,19 89,19 86,13 L89,6 L99,5 L108,7 L111,13 C108,19 119,19 116,13 L119,6 L129,4 L138,7 L141,13 C138,19 149,19 146,13 L149,6 L159,5 L168,7 L171,13 C168,19 179,19 176,13 L179,7 L189,5 L198,6 L201,13 C198,19 209,19 206,13 L209,6 L219,5 L228,7 L231,13 C228,19 239,19 236,13 L239,6 L249,5 L258,7 L261,13 C258,19 269,19 266,13 L269,7 L279,5 L288,6 L291,13 C288,19 299,19 296,13 L299,6 L309,5 L318,7 L321,13 C318,19 329,19 326,13 L329,6 L339,4 L348,7 L351,13 C348,19 359,19 356,13 L359,7 L369,5 L378,7 L381,13 C378,19 389,19 386,13 L389,6 L399,5 L408,7 L411,13 C408,19 419,19 416,13 L419,6 L429,5 L438,7 L441,13 C438,19 449,19 446,13 L449,7 L459,5 L468,6 L471,13 C468,19 479,19 476,13 L479,6 L489,5 L498,7 L501,13 C498,19 509,19 506,13 L509,6 L519,4 L528,7 L531,13 C528,19 539,19 536,13 L539,7 L549,5 L558,7 L561,13 C558,19 569,19 566,13 L569,6 L579,5 L588,7 L591,13 C588,19 599,19 596,13 L599,6 L609,5 L618,7 L621,13 C618,19 629,19 626,13 L629,6 L639,6 L639,24 Z'/>
+        <path class='note-tear__ink' d='M1,24 L1,7 L10,5 L18,7 L21,13 C18,19 29,19 26,13 L29,6 L39,5 L48,7 L51,13 C48,19 59,19 56,13 L59,7 L69,5 L78,7 L81,13 C78,19 89,19 86,13 L89,6 L99,5 L108,7 L111,13 C108,19 119,19 116,13 L119,6 L129,4 L138,7 L141,13 C138,19 149,19 146,13 L149,6 L159,5 L168,7 L171,13 C168,19 179,19 176,13 L179,7 L189,5 L198,6 L201,13 C198,19 209,19 206,13 L209,6 L219,5 L228,7 L231,13 C228,19 239,19 236,13 L239,6 L249,5 L258,7 L261,13 C258,19 269,19 266,13 L269,7 L279,5 L288,6 L291,13 C288,19 299,19 296,13 L299,6 L309,5 L318,7 L321,13 C318,19 329,19 326,13 L329,6 L339,4 L348,7 L351,13 C348,19 359,19 356,13 L359,7 L369,5 L378,7 L381,13 C378,19 389,19 386,13 L389,6 L399,5 L408,7 L411,13 C408,19 419,19 416,13 L419,6 L429,5 L438,7 L441,13 C438,19 449,19 446,13 L449,7 L459,5 L468,6 L471,13 C468,19 479,19 476,13 L479,6 L489,5 L498,7 L501,13 C498,19 509,19 506,13 L509,6 L519,4 L528,7 L531,13 C528,19 539,19 536,13 L539,7 L549,5 L558,7 L561,13 C558,19 569,19 566,13 L569,6 L579,5 L588,7 L591,13 C588,19 599,19 596,13 L599,6 L609,5 L618,7 L621,13 C618,19 629,19 626,13 L629,6 L639,6 L639,24' fill='none' vector-effect='non-scaling-stroke'/>
+    </svg>
+    <header class='form-sheet__head'>
+        <h1>Log in to ScratchPad</h1>
+        <p>Sign in to stick new notes onto the board.</p>
+    </header>
+
+    <form action='/user/login' method='POST' novalidate>
+        <input type='hidden' name='csrf_token' value='{{.CSRFToken}}'>
+        {{range .Form.NonFieldErrors}}
+            <div class='form-alert' role='alert'>{{.}}</div>
         {{end}}
-        <input type='email' name='email' value='{{.Form.Email}}'>
-    </div>
-    <div>
-        <label>Password:</label>
-        {{with .Form.FieldErrors.password}}
-            <label class='error'>{{.}}</label>
-        {{end}}
-        <input type='password' name='password'>
-    </div>
-    <div>
-        <input type='submit' value='Login'>
-    </div>
-</form>
+        <div class='field'>
+            <label class='field__label' for='login-email'>Email</label>
+            {{with .Form.FieldErrors.email}}
+                <p class='field-error' id='login-email-error' role='alert'>{{.}}</p>
+            {{end}}
+            <input
+                class='field__input'
+                id='login-email'
+                type='email'
+                name='email'
+                value='{{.Form.Email}}'
+                autocomplete='email'
+                placeholder='you@example.com'
+                {{with .Form.FieldErrors.email}}aria-invalid='true' aria-describedby='login-email-error'{{end}}
+            >
+        </div>
+        <div class='field'>
+            <label class='field__label' for='login-password'>Password</label>
+            {{with .Form.FieldErrors.password}}
+                <p class='field-error' id='login-password-error' role='alert'>{{.}}</p>
+            {{end}}
+            <input
+                class='field__input'
+                id='login-password'
+                type='password'
+                name='password'
+                autocomplete='current-password'
+                {{with .Form.FieldErrors.password}}aria-invalid='true' aria-describedby='login-password-error'{{end}}
+            >
+        </div>
+        <div class='form-actions'>
+            <button type='submit' class='btn btn--primary'>Login</button>
+            <span class='form-switch'>No account yet? <a href='/user/signup'>Sign up</a></span>
+        </div>
+    </form>
+</section>
 {{end}}

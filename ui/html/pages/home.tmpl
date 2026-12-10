@@ -1,23 +1,66 @@
-{{define "title"}}Home{{end}}
+{{define "title"}}Board{{end}}
 
 {{define "main"}}
-    <h2>Latest Pads</h2>
-    {{if .Pads}}
-    <table>
-        <tr>
-            <th>Title</th>
-            <th>Created</th>
-            <th>ID</th>
-        </tr>
-        {{range .Pads}}
-        <tr>
-            <td><a href='/pads/view/{{.ID}}'>{{.Title}}</a></td>
-            <td>{{.Created | humanDate}}</td>
-            <td>#{{.ID}}</td>
-        </tr>
+<section class='board-head'>
+    <div class='board-head__copy'>
+        <h1>Fresh Torn Notes</h1>
+        <p class='board-intro'>Ripped from a pocket notepad and stuck to the wall. Paste it rough, read it quick, and let the timer tear it down.</p>
+    </div>
+    <div class='board-head__actions'>
+        {{if .IsAuthenticated}}
+            <a class='btn btn--primary' href='/pads/create'>
+                <svg class='icon' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4l2.5 2L10 4l2 2 2.5-2L17 6l2-2v15a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z'/><path d='M12 10v6'/><path d='M9 13h6'/></svg>
+                <span>Stick a Note</span>
+            </a>
+        {{else}}
+            <a class='btn btn--primary' href='/user/login'>
+                <svg class='icon' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4l2.5 2L10 4l2 2 2.5-2L17 6l2-2v15a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z'/><path d='M12 10v6'/><path d='M9 13h6'/></svg>
+                <span>Log in to Stick a Note</span>
+            </a>
         {{end}}
-    </table>
-    {{else}}
-        <p>There's nothing to see here yet!</p>
-    {{end}}
+    </div>
+</section>
+
+{{if .Pads}}
+    <ul class='note-grid'>
+        {{range $i, $pad := .Pads}}
+        <li class='note-card note-card--{{noteTint $i}}'>
+            <svg class='note-card__tear' viewBox='0 0 300 24' preserveAspectRatio='none' aria-hidden='true'>
+                <path class='note-tear__fill' d='M1,24 L1,7 L6,5 L12,7 L15,13 C12,19 23,19 20,13 L23,6 L31,5 L37,7 L42,6 L44,13 C41,19 52,19 49,13 L52,7 L60,5 L66,7 L72,5 L74,13 C71,19 82,19 79,13 L82,6 L90,6 L96,4 L102,6 L104,13 C101,19 112,19 109,13 L112,7 L120,5 L126,7 L132,6 L134,13 C131,19 142,19 139,13 L142,5 L150,7 L156,5 L162,7 L164,13 C161,19 172,19 169,13 L172,6 L180,5 L186,7 L192,5 L194,13 C191,19 202,19 199,13 L202,7 L210,5 L216,7 L222,6 L224,13 C221,19 232,19 229,13 L232,5 L240,7 L246,5 L252,7 L254,13 C251,19 262,19 259,13 L262,6 L270,5 L276,7 L282,6 L284,13 C281,19 292,19 289,13 L292,7 L299,6 L299,24 Z'/>
+                <path class='note-tear__ink' d='M1,24 L1,7 L6,5 L12,7 L15,13 C12,19 23,19 20,13 L23,6 L31,5 L37,7 L42,6 L44,13 C41,19 52,19 49,13 L52,7 L60,5 L66,7 L72,5 L74,13 C71,19 82,19 79,13 L82,6 L90,6 L96,4 L102,6 L104,13 C101,19 112,19 109,13 L112,7 L120,5 L126,7 L132,6 L134,13 C131,19 142,19 139,13 L142,5 L150,7 L156,5 L162,7 L164,13 C161,19 172,19 169,13 L172,6 L180,5 L186,7 L192,5 L194,13 C191,19 202,19 199,13 L202,7 L210,5 L216,7 L222,6 L224,13 C221,19 232,19 229,13 L232,5 L240,7 L246,5 L252,7 L254,13 C251,19 262,19 259,13 L262,6 L270,5 L276,7 L282,6 L284,13 C281,19 292,19 289,13 L292,7 L299,6 L299,24' fill='none' vector-effect='non-scaling-stroke'/>
+            </svg>
+            <div class='note-card__tape' aria-hidden='true'></div>
+            <div class='note-card__meta'>
+                <span class='note-id'>#{{$pad.ID}}</span>
+                <span class='expiry-badge expiry-badge--{{expiryTier $pad.Expires}}' title='Self-destructs {{$pad.Expires | humanDate}} UTC'>
+                    <svg class='icon' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>
+                    <span>{{expiresIn $pad.Expires}}</span>
+                </span>
+            </div>
+            <h2 class='note-card__title'>
+                <a class='note-card__link' href='/pads/view/{{$pad.ID}}'>{{$pad.Title}}</a>
+            </h2>
+            <p class='note-card__preview'>{{$pad.Content | snippetPreview}}</p>
+            <div class='note-card__foot'>
+                <span>Posted {{$pad.Created | humanDate}} UTC</span>
+            </div>
+            <svg class='note-card__fold' viewBox='0 0 22 22' aria-hidden='true'>
+                <polygon class='note-fold__flap' points='0,22 22,0 22,22'/>
+                <polyline class='note-fold__crease' points='0,22 2,6 22,0' fill='none'/>
+            </svg>
+        </li>
+        {{end}}
+    </ul>
+{{else}}
+    <div class='empty-board'>
+        <svg class='empty-board__icon' width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4l2.5 2L10 4l2 2 2.5-2L17 6l2-2v10l-5 6H5V4Z'/><path d='M14 20v-6h5'/></svg>
+        <h2>The wall is bare</h2>
+        <p>No active notes right now. Tear off a sheet, paste a rough note, and let the timer remove it when time is up.</p>
+        {{if .IsAuthenticated}}
+            <a class='btn btn--primary' href='/pads/create'>Stick the first note</a>
+        {{else}}
+            <a class='btn btn--primary' href='/user/signup'>Create an account to post</a>
+        {{end}}
+    </div>
+{{end}}
 {{end}}

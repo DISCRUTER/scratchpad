@@ -1,20 +1,14 @@
 {{define "nav"}}
- <nav>
-    <div>
-        <a href='/'>Home</a>
-        {{if .IsAuthenticated}}
-            <a href='/pads/create'>Create snippet</a>
-        {{end}}
-    </div>
-    <div>
+<nav class='site-nav' aria-label='Account'>
+    <div class='site-nav__group site-nav__account'>
         {{if .IsAuthenticated}}
             <form action='/user/logout' method='POST'>
                 <input type='hidden' name='csrf_token' value='{{.CSRFToken}}'>
-                <button>Logout</button>
+                <button type='submit' class='nav-logout'>Logout</button>
             </form>
         {{else}}
-            <a href='/user/signup'>Signup</a>
-            <a href='/user/login'>Login</a>
+            <a class='nav-link' href='/user/login'>Login</a>
+            <a class='nav-link nav-cta' href='/user/signup'>Sign up</a>
         {{end}}
     </div>
 </nav>

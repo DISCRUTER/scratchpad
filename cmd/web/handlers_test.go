@@ -198,3 +198,41 @@ func TestUserSignup(t *testing.T) {
 		})
 	}
 }
+
+func TestPagesRender(t *testing.T) {
+	app := newTestApplication(t)
+	ts := newTestServer(t, app.routes())
+	defer ts.Close()
+
+	code, _, body := ts.get(t, "/")
+	assert.Equal(t, code, http.StatusOK)
+	assert.StringContains(t, body, "Fresh Torn Notes")
+	assert.StringContains(t, body, "An old silent pond")
+	assert.StringContains(t, body, "/static/img/logo.svg")
+	assert.StringContains(t, body, "/static/js/main.js")
+	assert.StringContains(t, body, "DISCRUTER")
+	assert.StringContains(t, body, "Mohit Anand")
+
+	code, _, body = ts.get(t, "/user/login")
+	assert.Equal(t, code, http.StatusOK)
+	assert.StringContains(t, body, "<form action='/user/login' method='POST' novalidate>")
+
+	code, _, body = ts.get(t, "/pads/view/1")
+	assert.Equal(t, code, http.StatusOK)
+	assert.StringContains(t, body, "Copy note")
+	assert.StringContains(t, body, "Self-destructs:")
+
+	_, _, loginBody := ts.get(t, "/user/login")
+	csrfToken := extractCSRFToken(t, loginBody)
+	form := url.Values{}
+	form.Add("email", "alice@example.com")
+	form.Add("password", "pa$$word")
+	form.Add("csrf_token", csrfToken)
+	code, _, _ = ts.postForm(t, "/user/login", form)
+	assert.Equal(t, code, http.StatusSeeOther)
+
+	code, _, body = ts.get(t, "/pads/create")
+	assert.Equal(t, code, http.StatusOK)
+	assert.StringContains(t, body, "Stick a New Note")
+	assert.StringContains(t, body, "Self-destructs in")
+}

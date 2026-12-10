@@ -37,3 +37,33 @@ func TestHumanDate(t *testing.T) {
 		})
 	}
 }
+
+func TestSnippetPreview(t *testing.T) {
+	assert.Equal(t, snippetPreview("  hello\n\nworld  "), "hello world")
+	long := "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijEXTRA"
+	got := snippetPreview(long)
+	assert.Equal(t, len([]rune(got)), 140)
+	assert.StringContains(t, got, "…")
+}
+
+func TestExpiresHelpers(t *testing.T) {
+	now := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+
+	assert.Equal(t, expiresInFrom(now, now.Add(-5*time.Minute)), "Expiring")
+	assert.Equal(t, expiresInFrom(now, now.Add(20*time.Minute)), "20m left")
+	assert.Equal(t, expiresInFrom(now, now.Add(6*time.Hour)), "6h left")
+	assert.Equal(t, expiresInFrom(now, now.Add(24*time.Hour)), "1d left")
+	assert.Equal(t, expiresInFrom(now, now.Add(7*24*time.Hour)), "7d left")
+	assert.Equal(t, expiresInFrom(now, now.Add(365*24*time.Hour)), "1y left")
+
+	assert.Equal(t, expiryTierFrom(now, now.Add(24*time.Hour)), "soon")
+	assert.Equal(t, expiryTierFrom(now, now.Add(7*24*time.Hour)), "week")
+	assert.Equal(t, expiryTierFrom(now, now.Add(365*24*time.Hour)), "long")
+}
+
+func TestNoteTint(t *testing.T) {
+	assert.Equal(t, noteTint(0), "canary")
+	assert.Equal(t, noteTint(1), "ivory")
+	assert.Equal(t, noteTint(2), "peach")
+	assert.Equal(t, noteTint(3), "canary")
+}
