@@ -1,13 +1,18 @@
+.DEFAULT_GOAL := run
+
 .PHONY: build fmt run test test-race migrate-up migrate-down compose-up compose-down
 
 DSN ?= postgres://scratchpad:password@localhost/scratchpad?sslmode=disable
 MIGRATE := $(shell command -v migrate 2>/dev/null || echo "$$HOME/go/bin/migrate")
 
-build:
-	@go build -o ./build/web ./cmd/web
-
 fmt:
 	@go fmt ./...
+
+vet: fmt
+	@go vet ./...
+
+build: vet
+	@go build -o ./build/web ./cmd/web
 
 run: build
 	@./build/web
@@ -25,7 +30,7 @@ migrate-down:
 	@$(MIGRATE) -path=./migrations -database="$(DSN)" down 1
 
 compose-up:
-	@podman-compose up -d --build
+	@docker compose up -d --build
 
 compose-down:
-	@podman-compose down
+	@docker compose down
